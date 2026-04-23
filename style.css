@@ -1,109 +1,277 @@
-/* Configurações Globais */
+/* Configurações Globais e Variáveis */
+:root {
+  --primary-color: #4caf50;
+  --danger-color: #ff5252;
+  --bg-color: #f0f2f5;
+  --card-bg: #ffffff;
+  --text-main: #333;
+  --text-muted: #888;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Inter", "Segoe UI", Roboto, sans-serif;
 }
 
 body {
-  background-color: #f4f7f6;
+  background-color: var(--bg-color);
+  color: var(--text-main);
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 50px;
+  padding: 40px 20px;
+  min-height: 100vh;
 }
 
 h1 {
-  color: #333;
-  margin-bottom: 20px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin-bottom: 30px;
 }
 
 /* Container de Input */
 .input-container {
   display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: 8px;
+  margin-bottom: 30px;
   width: 100%;
-  max-width: 400px;
+  max-width: 450px;
+  background: var(--card-bg);
+  padding: 8px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
 }
 
 input[type="text"] {
   flex: 1;
-  padding: 10px;
-  border: 2px solid #ddd;
-  border-radius: 5px;
+  padding: 12px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
   outline: none;
-  transition: border-color 0.3s;
+  font-size: 1rem;
+  transition: all 0.3s ease;
 }
 
 input[type="text"]:focus {
-  border-color: #4caf50;
-}
-
-button {
-  cursor: pointer;
-  border: none;
-  border-radius: 5px;
-  transition: opacity 0.2s;
-}
-
-button:hover {
-  opacity: 0.8;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
 }
 
 #add-button {
-  background-color: #4caf50;
+  background-color: var(--primary-color);
   color: white;
-  padding: 10px 15px;
+  padding: 0 20px;
+  font-weight: 600;
+  border-radius: 8px;
 }
 
-/* Lista de Tarefas */
+/* Containers de Lista */
+.task-container-fazer,
+.task-container-concluido {
+  width: 100%;
+  max-width: 450px;
+}
+
+.task-container-concluido {
+  margin-top: 20px;
+  opacity: 0.8;
+}
+
+/* Estilização do Título das Seções (Opcional, se quiser adicionar via HTML) */
 .task-list {
   list-style: none;
-  width: 100%;
-  max-width: 400px;
   padding: 0;
 }
 
+/* Item da Lista - O CORAÇÃO DO DESIGN */
 .item-lista {
-  background-color: white;
-  margin-bottom: 10px;
-  padding: 10px;
+  background-color: var(--card-bg);
+  margin-bottom: 12px;
+  padding: 16px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  border-radius: 5px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  gap: 12px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  transition:
+    transform 0.2s ease,
+    background-color 0.3s ease;
+  animation: fadeIn 0.3s ease forwards;
 }
 
-/* Checkbox e Texto */
+.item-lista:hover {
+  transform: translateY(-2px);
+}
+
+.item-lista p {
+  flex: 1;
+  font-size: 0.95rem;
+  word-break: break-word;
+  transition: all 0.3s ease;
+}
+
+/* Checkbox Customizada (Estilo nativo melhorado) */
 .checkbox {
-  margin-right: 10px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary-color);
   cursor: pointer;
 }
 
+/* Estados de Conclusão */
 .tarefa-concluida {
-  background-color: #e8f5e9;
+  background-color: #f8f9fa;
+  border-left: 4px solid var(--primary-color);
 }
 
 .texto-concluido {
   text-decoration: line-through;
-  color: #888;
+  color: var(--text-muted);
 }
 
-/* Botão Excluir */
+.btn-seta {
+  background: #f0f0f0; /* Um cinza um pouco mais leve */
+  color: #666;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1rem;
+  border: 1px solid transparent; /* Evita "pulos" ao adicionar borda no hover */
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* Transição mais suave */
+  cursor: pointer;
+  user-select: none;
+  line-height: 1;
+  padding-bottom: 2px;
+}
+
+.btn-seta:hover {
+  background-color: #e2e2e2;
+  color: #333;
+  transform: scale(1.1);
+}
+
+.btn-seta:active {
+  transform: scale(0.95);
+  background-color: #d0d0d0;
+}
+
 .btn-excluir {
-  background-color: #ff5252;
+  display: none; /* Controlado pelo seu JS */
+  background-color: var(--danger-color);
   color: white;
-  padding: 5px 10px;
-  font-size: 0.8rem;
+  width: 32px;
+  height: 32px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
 }
 
-/* Botão Limpar Tudo */
-#clear-button {
-  margin-top: 20px;
-  background-color: #555;
+.btn-excluir:hover {
+  background-color: #d32f2f;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 82, 82, 0.3);
+}
+
+.btn-excluir-visible {
+  display: block;
+}
+
+.btn-editar {
+  background: #e3f2fd; /* Azul bem clarinho de fundo */
+  color: #1976d2; /* Azul mais forte para o ícone/texto */
+  width: 32px;
+  height: 32px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  margin-right: 5px; /* Espaço entre ele e o próximo botão */
+}
+
+.btn-editar-visible {
+  display: block;
+}
+
+.btn-editar:hover {
+  background-color: #1976d2;
   color: white;
-  padding: 10px 20px;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(25, 118, 210, 0.2);
+}
+
+.btn-editar:active .btn-excluir:active {
+  transform: scale(0.95);
+}
+
+.item-lista p.editando {
+  border: 1px dashed #666;
+  padding: 5px;
+  background-color: #fffbe6;
+  outline: none; /* Remove a borda azul padrão do navegador */
+}
+
+/* Limpar Tudo */
+#clear-button {
+  margin-top: 30px;
+  background-color: transparent;
+  color: var(--text-muted);
+  border: 1px solid #ccc;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+#clear-button:hover {
+  background-color: #eee;
+  color: var(--danger-color);
+  border-color: var(--danger-color);
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+  body {
+    padding-top: 20px;
+  }
+  .input-container {
+    flex-direction: column;
+    padding: 15px;
+  }
+  #add-button {
+    padding: 12px;
+  }
 }

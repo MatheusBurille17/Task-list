@@ -29,7 +29,7 @@ Este projeto faz parte do meu portfólio pessoal como desenvolvedor.
 ## Estrutura do projeto
 
 ```
-taskflow
+to-do-list
 │
 ├── index.html
 ├── style.css
@@ -72,35 +72,3 @@ Este projeto utiliza diversos conceitos importantes de programação:
 - Estruturas de dados (arrays e objetos)
 - Persistência de dados com LocalStorage
 - Organização de código em projetos front-end
-
----
-
-## Melhorias futuras
-
-Algumas melhorias planejadas para evoluir o projeto:
-
-- Dark Mode
-- Estatísticas de produtividade
-- Interface mais moderna
-- Sistema de edição de tarefas
-- Drag and Drop para organização
-
----
-
-## Como executar o projeto
-
-1. Clone este repositório
-
-```
-git clone https://github.com/seu-usuario/taskflow-js.git
-```
-
-2. Abra o arquivo `index.html` no navegador
-
----
-
-## Objetivo do projeto
-
-O objetivo principal deste projeto é praticar fundamentos de desenvolvimento web e criar uma aplicação funcional que possa fazer parte do portfólio para oportunidades na área de tecnologia.
-
----
