@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Lista de Tarefas</title>
+  </head>
+  <body>
+    <h1>Lista de Tarefas</h1>
+
+    <div class="input-container">
+      <input
+        type="text"
+        name="input-task"
+        id="input-task"
+        placeholder="Digite uma nova tarefa..."
+      />
+      <button onclick="addTask()" id="add-button">Adicionar</button>
+    </div>
+
+    <ul class="task-list" id="task-list"></ul>
+
+    <button onclick="limparTarefas()" id="clear-button">Limpar Tarefas</button>
+
+    <script src="script.js"></script>
+  </body>
+</html>

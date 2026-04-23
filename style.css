@@ -1,0 +1,109 @@
+/* Configurações Globais */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f4f7f6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 50px;
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* Container de Input */
+.input-container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  width: 100%;
+  max-width: 400px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 5px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+  border-color: #4caf50;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  transition: opacity 0.2s;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+#add-button {
+  background-color: #4caf50;
+  color: white;
+  padding: 10px 15px;
+}
+
+/* Lista de Tarefas */
+.task-list {
+  list-style: none;
+  width: 100%;
+  max-width: 400px;
+  padding: 0;
+}
+
+.item-lista {
+  background-color: white;
+  margin-bottom: 10px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Checkbox e Texto */
+.checkbox {
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.tarefa-concluida {
+  background-color: #e8f5e9;
+}
+
+.texto-concluido {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* Botão Excluir */
+.btn-excluir {
+  background-color: #ff5252;
+  color: white;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+/* Botão Limpar Tudo */
+#clear-button {
+  margin-top: 20px;
+  background-color: #555;
+  color: white;
+  padding: 10px 20px;
+}
